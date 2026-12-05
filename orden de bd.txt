@@ -1,0 +1,11 @@
+Tabla	Depende de	Es referenciada por
+users	—	tickets, diagnosticos, pruebas_funcionamiento, actas_entrega, audit_log, security_questions
+tickets	users	diagnosticos, pruebas_funcionamiento, actas_entrega
+diagnosticos	tickets, users	—
+pruebas_funcionamiento	tickets, users	—
+actas_entrega	tickets, users	—
+audit_log	users	—
+security_questions	users	—
+ip_blacklist	—	—
+rate_limit	—	—
+security_logs	—	—

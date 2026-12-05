@@ -1,0 +1,47 @@
+# ============================================
+# .htaccess - Sistema de Gestión de Soporte Técnico Canaima
+# ============================================
+
+# ============================================
+# SEGURIDAD - DESACTIVAR LISTADO
+# ============================================
+
+# Deshabilitar listado de directorios
+Options -Indexes
+
+# Redirigir acceso a carpetas internas
+RewriteRule ^views(/.*)?$ /index.php [L,R=302]
+RewriteRule ^vistas(/.*)?$ /index.php [L,R=302]
+RewriteRule ^models(/.*)?$ /index.php [L,R=302]
+RewriteRule ^vendor(/.*)?$ /index.php [L,R=302]
+RewriteRule ^backups(/.*)?$ /index.php [L,R=302]
+
+# ============================================
+# COMANDOS
+# ============================================
+
+# Proteger archivos sensibles
+<FilesMatch "\.(sql|log|ini|config)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Prevenir acceso directo a scripts
+<FilesMatch "^(config|ip_checker|firewall)\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ============================================
+# ERRORES PERSONALIZADOS
+# ============================================
+
+# ============================================
+# PROTEGER ARCHIVOS Y CARPETAS
+# ============================================
+
+# Archivos sensibles
+<FilesMatch "^(config\.php|llave\.php|token\.php|db\.php|\.env|composer\.json|composer\.lock|README\.md|LICENSE)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

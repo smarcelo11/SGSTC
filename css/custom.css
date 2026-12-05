@@ -1,0 +1,109 @@
+/* ============================================
+   CUSTOM.CSS - Estilos personalizados SGSTC
+   ============================================ */
+
+/* ============================================
+   LOGIN
+   ============================================ */
+    .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card-login {
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+        max-width: 450px;
+        width: 100%;
+        margin: 1rem;
+    }
+
+    .login-icon {
+        font-size: 3rem;
+        color: #4e73df;
+        margin-bottom: 0.5rem;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(78, 115, 223, 0.3);
+    }
+
+    .twofa-input:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+    }
+
+    .login-footer {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid #eaecf4;
+    }
+
+    .login-logo {
+        margin-bottom: 0.5rem;
+    }
+
+    .login-img {
+        max-width: 240px;
+        height: auto;
+        display: inline-block;
+    }
+
+    @media (max-width: 576px) {
+        .card-login {
+            margin: 0.5rem;
+            border-radius: 0.5rem;
+        }
+        .card-body {
+            padding: 1.5rem !important;
+        }
+    }
+
+/* ============================================
+   OTRAS PÁGINAS
+   ============================================ */
+
+/* ============================================
+   ESTILOS PARA IMPRESIÓN (Acta de Entrega)
+   ============================================ */
+@media print {
+    /* Ocultar elementos de la plantilla que no queremos en el PDF */
+    #accordionSidebar, 
+    .topbar, 
+    .footer, 
+    .scroll-to-top, 
+    .btn, 
+    .d-sm-flex, 
+    .navbar {
+        display: none !important;
+    }
+
+    /* Ajustar los márgenes para que el acta ocupe toda la hoja */
+    body {
+        background-color: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Quitar la sombra y el borde del recuadro para que se vea limpio en papel */
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+    }
+    
+    .card-body {
+        padding: 0 !important;
+    }
+
+    /* Asegurar que el contenedor ocupe todo el ancho */
+    .container-fluid {
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+}
